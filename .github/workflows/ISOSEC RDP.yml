@@ -9,20 +9,20 @@ jobs:
     timeout-minutes: 360
 
     steps:
-  - name: Enable RDP and Configure Firewall
-    run: |
-      Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
-      Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 1 -Force
-      Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
-      New-NetFirewallRule -DisplayName "RDP-Tailscale-3389" -Direction Inbound -Protocol TCP -LocalPort 3389 -Action Allow -Profile Any -Enabled True
-      New-NetFirewallRule -DisplayName "Allow ICMPv4-In" -Protocol ICMPv4 -IcmpType 8 -Enabled True -Action Allow -Profile Any
-      Set-Service -Name TermService -StartupType Automatic
-      Start-Service TermService
-      Get-Service TermService
-      Test-NetConnection -ComputerName 127.0.0.1 -Port 3389
-      echo "✅ RDP and Firewall Enabled."
+      - name: Enable RDP and Configure Firewall
+        run: |
+         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
+         Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 1 -Force
+         Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+         New-NetFirewallRule -DisplayName "RDP-Tailscale-3389" -Direction Inbound -Protocol TCP -LocalPort 3389 -Action Allow -Profile Any -Enabled True
+         New-NetFirewallRule -DisplayName "Allow ICMPv4-In" -Protocol ICMPv4 -IcmpType 8 -Enabled True -Action Allow -Profile Any
+         Set-Service -Name TermService -StartupType Automatic
+         Start-Service TermService
+         Get-Service TermService
+         Test-NetConnection -ComputerName 127.0.0.1 -Port 3389
+         echo "RDP and Firewall Enabled."
           echo "✅ RDP and Firewall Enabled."
-
+    
       - name: Create Custom User
         run: |
           $username = "coolbhai"
