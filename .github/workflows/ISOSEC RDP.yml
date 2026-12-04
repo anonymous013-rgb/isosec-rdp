@@ -9,8 +9,8 @@ jobs:
     timeout-minutes: 360
 
     steps:
-    - name: Enable RDP and Configure Firewall
-     run: |
+  - name: Enable RDP and Configure Firewall
+    run: |
       Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name "fDenyTSConnections" -Value 0 -Force
       Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "UserAuthentication" -Value 1 -Force
       Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
