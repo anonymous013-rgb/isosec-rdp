@@ -52,6 +52,15 @@ jobs:
           $tsIP = & "C:\Program Files\Tailscale\tailscale.exe" ip -4
           echo "ts_ip=$tsIP" >> $env:GITHUB_OUTPUT
 
+      - name: Fix Firewall After Tailscale
+        run: |
+           $tsIP = & "C:\Program Files\Tailscale\tailscale.exe" ip -4
+           Write-Host "Tailscale IP: $tsIP"
+           New-NetFirewallRule -DisplayName "RDP-Tailscale-3389-After" -Direction Inbound -Protocol TCP -LocalPort 3389 -Action Allow -Profile Any -Enabled True
+           Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+           netstat -an | findstr 3389
+             Test-NetConnection -ComputerName $tsIP -Port 3389   
+
       - name: Keep Runner Alive & Display Credentials
         run: |
           Write-Host "✅ RDP session is active and secured via Tailscale."
