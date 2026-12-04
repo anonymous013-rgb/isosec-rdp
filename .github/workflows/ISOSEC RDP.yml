@@ -56,7 +56,11 @@ jobs:
         run: |
            $tsIP = & "C:\Program Files\Tailscale\tailscale.exe" ip -4
            Write-Host "Tailscale IP: $tsIP"
+           Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp' -Name "LanAdapter" -Value 0 -Force
+           Restart-Service -Name TermService -Force
+           Start-Sleep -Seconds 10
            New-NetFirewallRule -DisplayName "RDP-Tailscale-3389-After" -Direction Inbound -Protocol TCP -LocalPort 3389 -Action Allow -Profile Any -Enabled True
+           Test-NetConnection -ComputerName 127.0.0.1 -Port 3389
            Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
            netstat -an | findstr 3389
              Test-NetConnection -ComputerName $tsIP -Port 3389   
