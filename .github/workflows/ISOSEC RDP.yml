@@ -17,7 +17,8 @@ jobs:
          New-NetFirewallRule -DisplayName "RDP-Tailscale-3389" -Direction Inbound -Protocol TCP -LocalPort 3389 -Action Allow -Profile Any -Enabled True
          New-NetFirewallRule -DisplayName "Allow ICMPv4-In" -Protocol ICMPv4 -IcmpType 8 -Enabled True -Action Allow -Profile Any
          Set-Service -Name TermService -StartupType Automatic
-         Start-Service TermService
+         Restart-Service -Name TermService -Force
+         Start-Sleep -Seconds 5
          Get-Service TermService
          Test-NetConnection -ComputerName 127.0.0.1 -Port 3389
          echo "RDP and Firewall Enabled."
